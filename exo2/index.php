@@ -1,4 +1,5 @@
 <?php
+// tableau asscociatif vu slide 64
 $serveurs = [
     "api-01" => ["cpu" => 45, "ram" => 60, "status" => "1"],
     "api-02" => ["cpu" => 92, "ram" => 78, "status" => "1"],
@@ -8,6 +9,8 @@ $serveurs = [
     "cache-01" => ["cpu" => 88, "ram" => 92, "status" => "1"]
 ];
 
+// les operateurs vu slide 66 du cours ,les conditions vu slide 67 et les boucles slide 69
+//les fonction vu slide 71
 function score($cpu, $ram)
 {
     return 100 - (($cpu + $ram) / 2); // Calcul du score basé sur la moyenne de l'utilisation CPU et RAM
@@ -61,6 +64,7 @@ function etat($cpu, $ram)
             <?php
             foreach ($serveurs as $nom => $infos) {
                 $couleur = couleurStatus($infos["cpu"], $infos["ram"], $infos["status"]);
+                // echo vu slide 61 du cours
                 echo "<tr class='row' style='background-color: $couleur;'>";
                 echo "<td class='server'>$nom</td>";
                 echo "<td class='cpu'>{$infos['cpu']}</td>";
@@ -93,6 +97,7 @@ function etat($cpu, $ram)
     echo "<p>serveurs online:<span id='total_online_servers'> $nbOnline </span></p>";
     echo "<p>Score moyen: <span id='moy_score'>" . ($scoreMoyen / count($serveurs)) . "</span></p>";
     
+    // voir slide 65 du cours pour l'utilisation de array_map et array_search
     $scores = array_map(fn($infos) => score($infos["cpu"], $infos["ram"]), $serveurs);
     $meilleurServeur = array_search(max($scores), $scores);
 

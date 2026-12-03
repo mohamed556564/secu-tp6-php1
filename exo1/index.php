@@ -1,10 +1,13 @@
 <?php
+// tableau asscociatif vu slide 64
 $etudiantsNote = [
     "JOHN"=> "9",
     "BOB"=> "15.5",
     "RAYANE"=> "7",
     "ROSIE"=> "13",
 ];
+
+// 
 function estAdmissible($note) {
     return $note>=10;
 }
@@ -26,9 +29,9 @@ function estAdmissible($note) {
     </thead>
     <tbody>
         <?php
-        // Boucle foreach pour parcourir le tableau associatif (voir slide X du cours)
+        // Boucle foreach pour parcourir le tableau associatif (voir slide 69 du cours)
         foreach ($etudiantsNote as $nom => $note) {
-            // Appel de la fonction d'admissibilité (voir slide Y du cours)
+            // Appel de la fonction d'admissibilité (voir slide 71 du cours)
             if (estAdmissible($note)) {
                 $couleur = "RGB(136,248,136)"; // Vert si admissible
             } else {
